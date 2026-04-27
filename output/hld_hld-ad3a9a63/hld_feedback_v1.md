@@ -1,0 +1,8 @@
+DesignReview = Enhance
+Alignment Score: 80%
+
+1. **Integration (API Specification):** The API Specification table in Section 5.4 contains only 4 endpoints. The architectural review criteria explicitly requires 8+ defined endpoints. Update the API specification to include explicit paths for all required portfolio pages, project detail routing, social media redirects, or distinct endpoints for accessibility/manifest assets.
+2. **Data Architecture (ER Diagram Requirements):** While an ER diagram is present, the SRS implies proper handling of external links (live demo, GitHub) and potentially footer metadata (social media links). Ensure all distinct structural domains expected by the SRS are fully modeled to align the conceptual data map with the final view models. 
+3. **Technology Stack Versions:** The versions provided in the Technology Decisions Table (Section 7.1) use abstract designations like "Core", "V2", or "REST API". Specify exact semantic versions or target specifications (e.g., HTML5.3, CSS Snapshot 2023, GitHub Actions `v3.x`) to ensure deterministic builds and clear operational baselines. 
+4. **Resiliency and graceful degradation:** While Formspree rate limits are documented, explicitly detail the user experience (UX) state if the contact API returns a 429 Too Many Requests or 500 Internal Server Error. 
+5. **Performance Non-Functional Requirements:** Section 9.1 specifies exact metrics such as Cumulative Layout Shift (CLS) $ < 0.1 $. Ensure the HLD documents the architectural mechanisms (e.g., explicitly defining `width` and `height` attributes on HTML image tags) to guarantee these mathematical thresholds are met.
